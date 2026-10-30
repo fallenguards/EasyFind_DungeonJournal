@@ -15,7 +15,7 @@ globals = {
 -- The game, EasyFind and DungeonJournal (read-only)
 read_globals = {
     "EasyFind", "ForeverDungeonJournal_NS", "ForeverDungeonJournalFrame",
-    "C_Item", "C_Map", "C_QuestLog", "C_Timer", "C_EventUtils",
+    "C_Item", "C_Map", "C_QuestLog", "C_Timer", "C_EventUtils", "C_AddOns", "IsAddOnLoaded", "IsLoggedIn",
     "CreateFrame", "GetLocale", "GetQuestLink", "GetQuestDifficultyColor", "GetQuestLogIndexByID", "GetQuestLogTitle",
     "IsShiftKeyDown", "IsAltKeyDown", "IsControlKeyDown", "UnitFactionGroup", "UnitClass", "UnitLevel",
     "ChatEdit_GetActiveWindow", "ChatEdit_InsertLink", "ChatFrame_OpenChat",
