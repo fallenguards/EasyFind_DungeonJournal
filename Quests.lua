@@ -207,6 +207,9 @@ function ns.RegisterQuests()
         key = KEY,
         label = L["PROVIDER_QUESTS"],
         extension = ns.KEY,
+        -- A quest's name alone finds it: loaded once a search finds little,
+        -- then searched every time after.
+        lowResults = true,
         iconWell = true,
         options = ns.QuestOptions(),
         rows = function()
