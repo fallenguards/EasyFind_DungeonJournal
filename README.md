@@ -11,7 +11,7 @@ WoW Forever.
 
 ## Features
 
-- A boss EasyFind finds: click the row and DungeonJournal opens on that boss, the way the Adventure Guide opens on retail; Alt still lists the boss's loot in the search bar. The tooltip adds the boss's level and dungeon from the journal.
+- A boss EasyFind finds: click the row and DungeonJournal opens on that boss, the way the Adventure Guide opens on retail; Alt shows its dungeon's entrance on the map and Shift lists the boss's loot in the search bar. The tooltip adds the boss's level and dungeon from the journal.
 - An item EasyFind finds: Alt-click opens the journal on the boss that drops it, with the item highlighted; for a recipe, it opens the journal's recipe page, which lists every boss that drops it. The tooltip adds every boss the journal lists for it.
 - A dungeon EasyFind finds: Open in DungeonJournal and the journal's dungeon map in the row's right-click menu; a name shared by several wings lists each.
 - Every one of those rows also has Open in DungeonJournal in its right-click menu.

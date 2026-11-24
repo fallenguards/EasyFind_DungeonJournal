@@ -28,14 +28,13 @@ local function Applies(row)
     return kind ~= nil and hit ~= nil
 end
 
--- A boss row: the click opens the journal, Alt lists the boss's loot in
--- the bar (EasyFind's own listing). A loot row: its journal gesture opens
--- the item on its boss.
+-- A boss row: the click opens the journal; Alt (its dungeon's door on
+-- the map) and Shift (its loot) stay EasyFind's. A loot row: its journal
+-- gesture opens the item on its boss.
 local function Select(row, _, gesture)
     local kind, hit = Kind(row)
     if not hit then return false end
     if kind == "boss" then
-        if gesture == "alt" then return API.ShowScope("loot", row.name) == true end
         if gesture == nil or gesture == "click" then return ns.OpenBoss(hit) end
         return false
     end
@@ -46,7 +45,7 @@ end
 local function Hint(row)
     local kind, hit = Kind(row)
     if not hit then return nil end
-    if kind == "boss" then return { click = L["HINT_WORD"], alt = L["HINT_LOOT"] } end
+    if kind == "boss" then return { click = L["HINT_WORD"] } end
     if kind == "item" then return L["HINT_WORD"] end
     return nil
 end

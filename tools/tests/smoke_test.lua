@@ -265,19 +265,19 @@ Check(not D.applies({ category = "Boss", name = "Nobody" }) and not D.applies({ 
       and not D.applies({ isDungeonEntrance = true, category = "dungeon", name = "Elsewhere" })
       and not D.applies({ category = "questie", questId = 999 }) and not D.applies({ name = "Hollow Lord" }), "it leaves the rest alone")
 
--- The gestures: a boss row's click opens the boss and its Alt lists the loot in the bar; a loot row's
--- journal gesture opens the item on its boss, a recipe its page.
+-- The gestures: a boss row's click opens the boss, its Alt (the door on the map) and Shift (the loot)
+-- left to EasyFind; a loot row's journal gesture opens the item on its boss, a recipe its page.
 Check(D.select(bossRow, nil, "click") == true and opened[#opened][1] == "boss" and opened[#opened][2] == "Test Hollow" and opened[#opened][3] == 2, "a boss row's click opens the boss page")
 Check(journal.shown == true, "the click showed the journal first")
-Check(D.select(bossRow, nil, "alt") == true and registered.scope and registered.scope[1] == "loot" and registered.scope[2] == "Hollow Lord", "a boss row's Alt lists its loot in the bar")
+Check(D.select(bossRow, nil, "alt") == false and registered.scope == nil, "a boss row's Alt is left to EasyFind (its door on the map)")
 Check(D.select(bossRow, nil, "ctrl") == false, "a boss row's Ctrl is left to EasyFind")
 Check(D.select(aliasRow, nil, "click") == true and opened[#opened][3] == 2, "a boss row under the boss's other name opens the same page")
 Check(D.select(lootRow, nil, "alt") == true and opened[#opened][1] == "item" and opened[#opened][6] == "bosses" and opened[#opened][3] == 2 and opened[#opened][4] == 1, "a loot row's journal gesture opens the boss page on the item")
 Check(D.select(recipeRow, nil, "alt") == true and opened[#opened][6] == "recipe" and opened[#opened][4] == 4 and opened[#opened][2] == "Test Hollow", "a recipe opens the journal's recipe page")
 Check(D.select(entranceRow, nil, "click") == false and D.select(questieRow, nil, "click") == false, "dungeon and quest rows keep their own click")
 local bossHint = D.hint(bossRow)
-Check(type(bossHint) == "table" and bossHint.click == "DungeonJournal" and bossHint.alt == "Loot" and D.hint(lootRow) == "DungeonJournal" and D.hint(entranceRow) == nil,
-      "the hint words: click and Alt on a boss row, the journal gesture on a loot row")
+Check(type(bossHint) == "table" and bossHint.click == "DungeonJournal" and bossHint.alt == nil and D.hint(lootRow) == "DungeonJournal" and D.hint(entranceRow) == nil,
+      "the hint words: the click on a boss row, the journal gesture on a loot row")
 
 -- The right-click menu: one entry a row, a dungeon's map beside its page, each wing of a shared name.
 local menu = D.menu(bossRow)

@@ -12,7 +12,6 @@ L["SETTINGS_QUESTIE"] = "Dungeon quests come through the Questie extension's row
 L["PROVIDER_QUESTS"] = QUESTS_LABEL or "Quests"
 
 L["HINT_WORD"] = "DungeonJournal"
-L["HINT_LOOT"] = LOOT or "Loot"
 L["HINT_OPEN"] = "Open in DungeonJournal"
 L["HINT_MAP"] = "Dungeon map"
 L["HINT_LINK"] = "Link in chat"
