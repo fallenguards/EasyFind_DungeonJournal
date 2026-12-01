@@ -319,11 +319,12 @@ API.RegisterExtension({
             kit.Title(page, L["EXT_NAME"], L["SETTINGS_QUESTIE"])
             return
         end
-        local below = kit.Title(page, L["EXT_NAME"], L["SETTINGS_HINT"])
+        local below, first = kit.Title(page, L["EXT_NAME"], L["SETTINGS_HINT"]), true
         for _, opt in ipairs(Options()) do
             local box = kit.Checkbox(page, opt.label, opt.get, opt.set, opt.tooltip)
-            box:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -4)
-            below = box
+            -- The first 8 left of the title: its label under the title's first letter.
+            box:SetPoint("TOPLEFT", below, "BOTTOMLEFT", first and -8 or 0, -4)
+            below, first = box, false
         end
     end,
 })
