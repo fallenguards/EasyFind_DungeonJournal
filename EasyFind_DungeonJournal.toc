@@ -5,8 +5,8 @@
 ## Version: 1.0.0
 ## X-Curse-Project-ID: 1778445
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
-## Group: EasyFind
-## Category: UI
+## Group: EasyFind_DungeonJournal
+## Category: EasyFind Extensions
 ## Dependencies: EasyFind
 ## OptionalDeps: ForeverDungeonJournal
 ## SavedVariables: EasyFindDungeonJournalDB
