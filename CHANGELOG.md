@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-09
+
+- A dungeon quest's name finds its row.
+- Alt-click on a boss row gives EasyFind's directions again, with the dungeon's entrance on the map.
+- Settings rows line up with the title.
+
 ## [1.0.0] - 2026-11-01
 
 - DungeonJournal opens from the rows EasyFind already has: click a boss to open the journal on its page (Alt still lists its loot in the bar), Alt-click an item to open the journal on the boss that drops it with the item highlighted (a recipe on the journal's recipe page), and right-click a dungeon to open it or its map in the journal.
