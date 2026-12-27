@@ -327,6 +327,9 @@ API.RegisterExtension({
             below, first = box, false
         end
     end,
+    resetSettings = function()
+        for _, opt in ipairs(Options()) do opt.set(false) end
+    end,
 })
 
 -- The quest rows wait for login: the Questie extension loads after this

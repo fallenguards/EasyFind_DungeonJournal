@@ -352,6 +352,11 @@ Check(Find(rows, "Horde Errand") ~= nil and Find(rows, "Paladin Rite") ~= nil, "
 Check(env.EasyFindDungeonJournalDB.hideDone == true and env.EasyFindDungeonJournalDB.otherFaction == true, "the switches save")
 options[1].set(false)
 Check(env.EasyFindDungeonJournalDB.hideDone == nil, "a switch turned off saves nothing")
+-- Reset to default on its page: the three switches off again.
+options[1].set(true)
+registered.extensions.dungeonjournal.resetSettings()
+Check(not options[1].get() and not options[2].get() and not options[3].get(), "reset: every switch off")
+Check(next(env.EasyFindDungeonJournalDB) == nil, "reset: nothing left saved")
 Q.select(nearly)
 Check(opened[#opened][1] == "quest" and opened[#opened][3] == 2 and opened[#opened][5] == "Alliance", "a quest click opens its page on its faction")
 shift = true
