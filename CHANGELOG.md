@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1] - 2026-12-28
+
+- "Reset to default" on the settings page now puts the page's settings back. The button was greyed out before.
+
 ## [1.1.0] - 2026-12-09
 
 - A dungeon quest's name finds its row.
