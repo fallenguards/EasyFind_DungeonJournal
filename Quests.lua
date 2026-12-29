@@ -113,7 +113,7 @@ local function Rows()
                 out[#out + 1] = { name = shown, questID = quest.id, questIndex = index, dungeon = name,
                                   icon = icon, iconDimmed = dim or nil, searchCommandDesc = Subtext(quest, name),
                                   keywords = shown ~= quest.name and { quest.name } or nil, inLog = OnQuest(quest.id) or nil,
-                                  mapID = ns.EntranceMap(name) }
+                                  mapID = ns.EntranceMap(name), level = tonumber(quest.level) }
             end
         end
     end)
