@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+- Add a level range to a search and it now finds the dungeon quests of those levels too.
+
 ## [1.1.1] - 2026-12-28
 
 - "Reset to default" on the settings page now puts the page's settings back. The button was greyed out before.
