@@ -9,6 +9,7 @@ if not API then return end
 local L = ns.L
 local sformat = string.format
 local MAX_SOURCES = 6
+local MAX_QUESTS = 12
 
 -- What a row stands for in the journal: the kind and the journal's entry.
 local function Kind(row)
@@ -76,6 +77,24 @@ local function Menu(row)
     return rows
 end
 
+-- The quests left in the dungeons a row stands for.
+local function QuestsLeft(names)
+    local out = {}
+    for _, name in ipairs(names) do
+        local left = ns.QuestsLeft(name)
+        for i = 1, #left do out[#out + 1] = left[i] end
+    end
+    return out
+end
+
+-- A dungeon row: how many of its quests are left to do.
+local function Subtext(row)
+    local kind, hit = Kind(row)
+    if kind ~= "dungeon" or not hit then return nil end
+    local n = #QuestsLeft(hit)
+    return n > 0 and sformat(L["DUNGEON_QUESTS_FMT"], n) or nil
+end
+
 -- Under the row's tooltip: the journal's level for a boss, its range and
 -- place for a dungeon, every boss that drops an item.
 local function Tooltip(row, _, tt)
@@ -106,6 +125,12 @@ local function Tooltip(row, _, tt)
             if location then parts[#parts + 1] = location end
             if parts[1] then tt:AddLine(table.concat(parts, ", "), 1, 1, 1) end
         end
+        local left = QuestsLeft(hit)
+        if left[1] then tt:AddLine(L["QUESTS_LEFT"], 1, 0.82, 0) end
+        for i = 1, math.min(#left, MAX_QUESTS) do
+            tt:AddDoubleLine(left[i].name, left[i].state, 1, 1, 1, 0.7, 0.7, 0.7)
+        end
+        if #left > MAX_QUESTS then tt:AddLine("...", 0.6, 0.6, 0.6) end
     end
 end
 
@@ -113,6 +138,7 @@ API.RegisterRowDecorator({
     id = ns.KEY,
     label = L["EXT_NAME"],
     applies = Applies,
+    subtext = Subtext,
     select = Select,
     hint = Hint,
     menu = Menu,

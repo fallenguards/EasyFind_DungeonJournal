@@ -312,6 +312,12 @@ Check(tip:Has("Hollow Lord, Hollow of Tests"), "shared loot counts for its boss"
 tip = Tip()
 D.tooltip(entranceRow, nil, tip)
 Check(tip:Has("Level 10-20, Somewhere"), "dungeon tooltip lines")
+-- What this character can still do there: not one done, another side's,
+-- another class's or one for a higher level.
+Check(D.subtext(entranceRow) == "DungeonJournal: quests to do (3)", "a dungeon row counts its quests left: " .. tostring(D.subtext(entranceRow)))
+Check(tip:Has("Quests to do") and tip:Has("First Steps") and tip:Has("Nearly Done") and tip:Has("In Progress"), "its tooltip names them")
+Check(not tip:Has("Old News") and not tip:Has("Horde Errand") and not tip:Has("Paladin Rite") and not tip:Has("Too High"), "and no other")
+Check(D.subtext(wingsRow) == nil and D.subtext(bossRow) == nil, "nothing left, or no dungeon: no count")
 tip = Tip()
 D.tooltip(wingsRow, nil, tip)
 Check(tip:Has("Twin Caves: Left, Level 20-25, West") and tip:Has("Twin Caves: Right, Level 25-30, East"), "wings each get a line")

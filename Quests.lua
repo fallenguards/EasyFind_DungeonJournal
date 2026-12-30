@@ -120,6 +120,23 @@ local function Rows()
     return out
 end
 
+-- A dungeon's quests this character can still do, in the journal's order:
+-- { name, state } each.
+function ns.QuestsLeft(name)
+    local out = {}
+    local dungeon = FDJ.DB[name]
+    local mine, myClass, level = MyFaction(), select(2, UnitClass("player")), UnitLevel("player")
+    for _, quest in ipairs(dungeon and dungeon.quests or {}) do
+        local faction = type(quest) == "table" and quest.id and quest.name and (quest.faction or "Both")
+        if faction and (faction == mine or (faction ~= "Alliance" and faction ~= "Horde"))
+           and (not quest.classOnly or quest.classOnly == myClass) and not Finished(quest.id)
+           and (OnQuest(quest.id) or (tonumber(quest.requires) or 0) <= level) then
+            out[#out + 1] = { name = ns.QuestField(quest, "name"), state = StateWord(quest.id, quest.requires) }
+        end
+    end
+    return out
+end
+
 local function Quest(row)
     local dungeon = FDJ.DB[row.dungeon]
     local quest = dungeon and dungeon.quests and dungeon.quests[row.questIndex]
