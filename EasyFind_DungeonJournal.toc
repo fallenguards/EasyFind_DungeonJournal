@@ -2,7 +2,18 @@
 ## Title: EasyFind [DungeonJournal]
 ## Notes: DungeonJournal's dungeons, bosses, loot and quests in EasyFind's search bar; a click opens the journal there. Requires DungeonJournal.
 ## Author: justawower
-## Version: 1.2.0
+## Version: 1.3.0
+## X-EasyFind-News: 1.3.0 Dungeons now say how many of their quests you can still do. Hover one to see which
+## X-EasyFind-News-deDE: 1.3.0 Dungeons zeigen jetzt, wie viele ihrer Quests du noch machen kannst. Fahre mit der Maus darüber, um zu sehen, welche
+## X-EasyFind-News-esES: 1.3.0 Las mazmorras indican ahora cuántas de sus misiones puedes hacer todavía. Pasa el ratón por encima para ver cuáles
+## X-EasyFind-News-esMX: 1.3.0 Las mazmorras indican ahora cuántas de sus misiones puedes hacer todavía. Pasa el ratón por encima para ver cuáles
+## X-EasyFind-News-frFR: 1.3.0 Les donjons indiquent maintenant combien de leurs quêtes vous pouvez encore faire. Survolez-en un pour voir lesquelles
+## X-EasyFind-News-itIT: 1.3.0 Le spedizioni ora dicono quante delle loro missioni puoi ancora fare. Passaci sopra il mouse per vedere quali
+## X-EasyFind-News-koKR: 1.3.0 이제 던전에 아직 할 수 있는 퀘스트 수가 표시됩니다. 마우스를 올리면 어떤 퀘스트인지 볼 수 있습니다
+## X-EasyFind-News-ptBR: 1.3.0 As masmorras agora mostram quantas das suas missões você ainda pode fazer. Passe o mouse para ver quais
+## X-EasyFind-News-ruRU: 1.3.0 У подземелий теперь видно, сколько их заданий вы ещё можете выполнить. Наведите курсор, чтобы увидеть, какие
+## X-EasyFind-News-zhCN: 1.3.0 地下城现在会显示你还能做多少个任务。鼠标悬停可查看是哪些
+## X-EasyFind-News-zhTW: 1.3.0 地城現在會顯示你還能做多少個任務。滑鼠懸停可查看是哪些
 ## X-Curse-Project-ID: 1778445
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
 ## Group: EasyFind

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.0] - 2026-12-31
+
+- A dungeon in the search now says how many of its quests you can still do. Hover it to see which ones.
+
 ## [1.2.0] - 2026-12-29
 
 - Add a level range to a search and it now finds the dungeon quests of those levels too.
